@@ -331,8 +331,8 @@ const COMPETITORS = [
   ["Medicover Karimnagar","Cost searches","Leads most treatment-cost searches (4 of 6 in the October comparison)","High","AR’s 8 cost guides were published late October–November and are not ranking yet — they need time and indexing."],
   ["Drushya","Hair transplant, Karimnagar","Holds the hair-transplant listing box; AR did not appear in that pack","Medium","AR’s Google profile has an empty “Hair transplantation clinic” category waiting to be filled."],
   ["Angels / Advanced Hair & Skin","Hair transplant & skin","Visible where AR is absent in hair and skin packs","Medium","Same fix as Drushya: fill the empty category and keep hair/skin Google posts flowing."],
-  ["VCare · Anoos · Aviva","Skin & laser cluster","Lead AR’s weakest cluster — 16 of 26 skin & laser services rated Down","Medium","Dedicated skin & laser content and Google posts are the counter; no AR content exists for several of these searches yet."],
-  ["AR Plastic Surgery (you)","245 reviews · 4.9 ★ · 100% owner response","—","—","Competitor review counts are not tracked yet — collecting them needs a manual monthly check; no figures are shown rather than guessed."]
+  ["VCare · Anoos · Aviva","Skin & laser cluster","Lead AR’s weakest cluster — most of the 27 Down searches in the 29 Nov re-audit are laser/skin","Medium","Dedicated skin & laser content and Google posts are the counter; no AR content exists for several of these searches yet."],
+  ["AR Plastic Surgery (you)","251 reviews · 4.9 ★","—","—","Competitor review counts are not tracked yet — collecting them needs a manual monthly check; no figures are shown rather than guessed."]
 ];
 
 
@@ -406,7 +406,7 @@ function render(){
     ["Profile actions", fmt(actions), "Calls "+num(arL["Calls"])+" · Directions "+num(arL["Directions"])+" · Website clicks "+num(arL["Website clicks"])+" · Bookings "+num(arL["Bookings"])+"."],
     ["Organic search clicks", gscHas? fmt(clicks) : "–", gscHas? "Across all three Search Console properties · "+fmt(imps)+" impressions." : "Search Console data is recorded from October 2026 — not recorded for "+month+"."],
     ["Patient enquiries", fmt(n0(arL["Calls"])), "Phone calls from the Google profile — the clearest enquiry signal available."],
-    ["AI search visibility", "217<em> / 252</em>", "Services where ChatGPT names AR Plastic Surgery (latest audit, 1–2 Nov 2026)."]
+    ["AI search visibility", "182<em> / 242</em>", "Services where ChatGPT names AR Plastic Surgery (latest audit, 29 Nov 2026)."]
   ];
   let compareHTML;
   if(arP){
@@ -426,9 +426,9 @@ function render(){
     + '<div class="chart-cap">Every point is the exact monthly figure from Google. Hover a point for its month and value.</div></div>'
     + '<div class="grid cols2" style="margin-top:15px">'
     + '<div class="card"><h3>Month comparison</h3><div class="src">Growth against the previous month</div>'+compareHTML+'</div>'
-    + '<div class="card"><h3>AI search visibility' + stamp("AI Visibility") + '</h3><div class="src">Manual audit · 1–2 Nov 2026 · services where each AI names AR</div>'
-    + barRow("ChatGPT", 217, 252, "217 / 252", "gold")
-    + barRow("Gemini", 183, 252, "183 / 252")
+    + '<div class="card"><h3>AI search visibility' + stamp("AI Visibility") + '</h3><div class="src">Manual audit · 29 Nov 2026 · services where each AI names AR</div>'
+    + barRow("ChatGPT", 182, 242, "182 / 242", "gold")
+    + barRow("Gemini", 218, 242, "218 / 242")
     + barRow("Claude", 33, 36, "33 / 36 checked", "teal")
     + '<p class="note">AI tools publish no live analytics — these figures come from the periodic manual audit. Perplexity has not been audited yet. Referral visits in October: ChatGPT 1, all other AI tools 0.</p></div>'
     + '</div>'
@@ -440,7 +440,7 @@ function render(){
     + barRow("AR Plastic Surgery", n0(arL["Views"]), Math.max(n0(arL["Views"]),n0(dhL["Views"]),n0(drL["Views"]),1), fmt(n0(arL["Views"]))+" views")
     + barRow("Dhruva Diabetic Foot", n0(dhL["Views"]), Math.max(n0(arL["Views"]),n0(dhL["Views"]),n0(drL["Views"]),1), fmt(n0(dhL["Views"]))+" views", "teal")
     + barRow("Dr Ashok Reddy", n0(drL["Views"]), Math.max(n0(arL["Views"]),n0(dhL["Views"]),n0(drL["Views"]),1), fmt(n0(drL["Views"]))+" views", "teal")
-    + '<p class="note">AR reviews: <b>'+num(arL["Total reviews"])+(arL["Rating"]?' at '+num(arL["Rating"])+' ★':"")+'</b>'+(month===D.months[D.months.length-1]?' with 100% owner response.':'.')+' Dhruva and Dr Ashok Reddy figures are reported by their profile teams.</p>'
+    + '<p class="note">AR reviews: <b>'+num(arL["Total reviews"])+(arL["Rating"]?' at '+num(arL["Rating"])+' ★':"")+'</b>'+(month==="October 2026"?' with 100% owner response.':'.')+' Dhruva and Dr Ashok Reddy figures are reported by their profile teams.</p>'
     + '<h3 style="margin-top:16px">Where the website stands</h3><div class="src">Search Console · '+(gscHas? month : "October 2026")+'</div>'
     + statHTML([["Clicks (all properties)", gscHas? fmt(clicks):"39"],["Impressions", gscHas? fmt(imps):"2,234"],["Pages in sitemap","173"],["Verified indexed","41+"]])
     + '<p class="note">'+(gscIdx["Notes"]||"")+'</p></div>'
@@ -506,19 +506,19 @@ function render(){
     '<div class="card"><h3>Technical SEO audit — surgery.arplasticsurgery.co.in</h3><div class="src">Verified by the clinic’s digital team · last full check 3 Nov 2026 · sitemap: 173 pages</div>'
     + AUDIT_ITEMS.map(a=>'<div class="audit-item"><div class="st">'+stChip(a[0])+'</div><div><b>'+a[1]+'</b><p>'+a[2]+'</p></div></div>').join("")
     + '<p class="note">Indexing progress and new-article publishing are worked on daily in the SEO programme. Nothing on this page is estimated — each item is a checked fact with its date.</p></div>'
-    + '<div class="card" style="margin-top:15px"><h3>Service standings — 252 services audited</h3><div class="src">External audit merged 1–2 Nov 2026 · full detail in Telangana Rankings and Competitor Analysis</div>'
-    + statHTML([["Rated Top","190"],["Middle","39"],["Down","23"],["Maps #1","96"],["Maps top 3","117"],["Outside top 10","81"]])
+    + '<div class="card" style="margin-top:15px"><h3>Service standings — AI re-audit, 29 Nov 2026</h3><div class="src">AI re-audit 29 Nov 2026 · 242 searches, ChatGPT + Gemini · stricter rule: top 3 on both platforms · Maps figures from 1–2 Nov 2026 · full detail in Telangana Rankings</div>'
+    + statHTML([["Rated Top","147"],["Middle","68"],["Down","27"],["Maps #1","96"],["Maps top 3","117"],["Outside top 10","81"]])
     + '</div>';
 
   /* ============ AI SEARCH VISIBILITY ============ */
   const aiCards = [
-    ["ChatGPT","Strongest channel",217,252,157,"Named first in 157 services. Also the only AI tool that has sent the website a visit so far (1 in October)."],
-    ["Google Gemini","Strong, one blind spot",183,252,176,"Named first in 176 — but named AR in 0 of 27 cleft and facial-fracture searches. That block is the clearest AI gap to close."],
+    ["ChatGPT","Down on the re-audit",182,242,95,"Named first in 95 services — down from 157 in the 1 Nov audit, under a stricter rule (top 3 on both platforms). Still the only AI tool that has sent the website a visit so far (1 in October)."],
+    ["Google Gemini","Strongest channel now",218,242,172,"Named first in 172 services. The cleft and facial-fracture blind spot has mostly closed — 26 of 27 wave-1 searches now name AR (was 15 of 27 on 1 Nov)."],
     ["Claude","Partially measured",33,36,0,"Only 36 of 252 services were checked for Claude in the audit, so its true coverage is unknown — a full Claude check is part of the next audit."],
     ["Perplexity","Not yet audited",null,null,null,"No brand-mention audit has been run for Perplexity yet, and Analytics shows 0 referred visits. It is tracked here so the next audit fills it in — no figure is guessed."]
   ];
   document.getElementById("view-ai").innerHTML =
-    '<div class="card" style="margin-bottom:15px"><h3>AI search visibility<span class="badge-audit">MANUAL AUDIT · 1–2 NOV 2026</span>' + stamp("AI Visibility") + '</h3><div class="src">How AI assistants answer Karimnagar plastic-surgery searches — measured by audit, not a live feed</div>'
+    '<div class="card" style="margin-bottom:15px"><h3>AI search visibility<span class="badge-audit">MANUAL AUDIT · 29 NOV 2026</span>' + stamp("AI Visibility") + '</h3><div class="src">How AI assistants answer Karimnagar plastic-surgery searches — measured by audit, not a live feed</div>'
     + '<p class="note" style="margin-top:0">AI tools do not publish live analytics or search counts. These figures come from the manual services audit (252 services checked one by one) and from referral visits in Google Analytics. Anything not yet measured is labelled, never estimated.</p></div>'
     + '<div class="grid cols2">'
     + aiCards.map(c=>'<div class="card"><h3>'+c[0]+'</h3><div class="src">'+c[1]+'</div>'
@@ -536,7 +536,7 @@ function render(){
     + kw.map(r=>'<tr><td><b style="color:var(--navy)">'+r["Keyword"]+'</b></td><td>'+r["Location"]+'</td><td>'+posChip(r["AR position"])+'</td><td>'+(r["Leader today"]||"—")+'</td><td>'+(r["Date checked"]||"—")+'</td><td>'+(r["Note"]||"")+'</td></tr>').join("")
     + '</tbody></table></div>'
     + '<p class="note">The next rankings sweep measures the queued keywords and refreshes every position. Improvements and declines will show here month by month.</p></div>'
-    + '<div class="card" style="margin-top:15px"><h3>All-services standings</h3><div class="src">From the Rankings &amp; Goals record · audit 1–2 Nov 2026</div>'
+    + '<div class="card" style="margin-top:15px"><h3>All-services standings</h3><div class="src">From the Rankings &amp; Goals record · audits 1–2 Nov and 29 Nov 2026</div>'
     + '<div class="tblwrap"><table><thead><tr><th>Item</th><th>Detail</th><th>Status</th></tr></thead><tbody>'
     + rankRows.map(r=>'<tr><td><b style="color:var(--navy)">'+r["Item"]+'</b></td><td>'+r["Detail"]+'</td><td>'+chip(r["Status"])+'</td></tr>').join("")
     + '</tbody></table></div></div>';
@@ -580,13 +580,13 @@ function render(){
   /* ============ AI GROWTH ADVISOR ============ */
   const A = [];
   A.push([1,"Confirm the https consolidation lands","HTTPS enforcement was switched on 3 Nov 2026 — every http page now redirects to https. In October the split was "+(gscHas? "29 http clicks vs 10 https" : "http ahead of https")+". Watch next month’s Search Console: the https property should take over nearly all clicks. If it does not, the remaining http references (old links and listings) get cleaned up next."]);
-  A.push([2,"Win “hand surgeon” in Karimnagar","Dr GN Bandari holds #1 and AR sat 12th in the last pack check, even though a dedicated hand-surgery page is live and indexed. The gap is authority, not indexing: keep the daily hand-surgery Google posts flowing and build the hand-surgery article cluster (carpal tunnel, trigger finger, tendon repair — where AR already ranks #1)."]);
-  A.push([3,"Close Gemini’s cleft & facial-trauma blind spot","Gemini named AR in 0 of 27 cleft and facial-fracture searches while ChatGPT names AR near the top for the same services. The maxillofacial and cleft content published in November is the start; answer-shaped pages plus matching Google posts are how Gemini’s Google-fed answers pick AR up."]);
-  A.push([4,"Attack the skin & laser cluster","16 of 26 skin & laser services rate Down — AR’s weakest area, led by VCare, Anoos and Aviva. A focused run of skin & laser service content and Google posts is the biggest block of winnable positions in the audit (81 services currently sit outside the top 10)."]);
+  A.push([2,"Win “hand surgeon” in Karimnagar","Dr GN Bandari holds #1 and AR sat 12th in the last pack check; on AI search he now leads most hand queries while AR sits mostly 2nd, and carpal tunnel release is Down — not named on Gemini, 4th on ChatGPT. The gap is authority, not indexing: keep the hand-surgery Google posts flowing and build the hand-surgery article cluster (carpal tunnel, trigger finger, tendon repair — where AR already ranks #1)."]);
+  A.push([3,"Vaginoplasty and emergency surgery are invisible on AI","Vaginoplasty searches sit 6th–8th on Gemini and are not named on ChatGPT at all; necrotising fasciitis debridement and foot tendon reconstruction are named on neither platform. These need answer-shaped service content so the AI assistants have something to cite."]);
+  A.push([4,"Attack the skin & laser cluster","Most of the 27 Down searches in the 29 Nov re-audit are laser/skin — laser hair removal (all variants), CO2 fractional laser, chemical peels, glutathione, tattoo removal and stretch marks — led by VCare, Anoos and Aviva. A focused run of skin & laser service content and Google posts is the biggest block of winnable positions in the audit."]);
   A.push([5,"Clear the indexing backlog, then defend hair transplant","Only 41+ of 173 pages are verified indexed, and AR does not appear in the hair-transplant pack while the profile’s “Hair transplantation clinic” category sits empty. Daily indexing batches plus filling that category turn the flagship service back on in local search."]);
   document.getElementById("view-advisor").innerHTML =
     '<div class="card" style="margin-bottom:15px"><h3>AI Growth Advisor — '+month+'</h3><div class="src">Analysis generated from this dashboard’s actual data — every recommendation cites the figure behind it</div>'
-    + '<p class="note" style="margin-top:0">Signals detected: profile actions for '+month+' total '+fmt(actions)+' with '+fmt(n0(arL["Views"]))+' profile views; the http→https fix is now live; three leaks still cost growth — the hand-surgeon gap, 130+ pages not yet verified indexed, and the skin &amp; laser cluster. AI visibility is strong in ChatGPT and uneven in Gemini. The five priorities below are ordered by expected impact.</p></div>'
+    + '<p class="note" style="margin-top:0">Signals detected: profile actions for '+month+' total '+fmt(actions)+' with '+fmt(n0(arL["Views"]))+' profile views; the http→https fix is now live; three leaks still cost growth — the hand-surgeon gap, 130+ pages not yet verified indexed, and the skin &amp; laser cluster. AI visibility has flipped since the 1 Nov audit: Gemini now names AR in 218 of 242 searches, ahead of ChatGPT at 182. The five priorities below are ordered by expected impact.</p></div>'
     + '<div class="grid" style="gap:13px">'
     + A.map((a,i)=>'<div class="card action-card"><div class="pri">PRIORITY '+(i+1)+'</div><h3 style="margin:4px 0 6px">'+a[1]+'</h3><p class="note" style="margin-top:0">'+a[2]+'</p></div>').join("")
     + '</div>';
@@ -617,7 +617,7 @@ function buildPrintReport(month, x){
   const adv = [
     "Confirm the http → https consolidation lands (fix switched on 3 Nov 2026; October split was 29 http clicks vs 10 https).",
     "Win “hand surgeon” in Karimnagar — authority work against Dr GN Bandari’s #1.",
-    "Close Gemini’s cleft & facial-trauma blind spot (0 of 27 searches).",
+    "Vaginoplasty and emergency surgery are invisible on AI search (vaginoplasty 6th–8th on Gemini, not named on ChatGPT; necrotising fasciitis and foot tendon reconstruction named on neither).",
     "Attack the skin & laser cluster — 16 of 26 services rated Down.",
     "Clear the indexing backlog (41+ of 173 verified) and fill the empty hair-transplant category."
   ];
@@ -636,7 +636,7 @@ function buildPrintReport(month, x){
     + '<div class="kbox"><b>'+num(x.arL["Total reviews"])+(x.arL["Rating"]?' · '+num(x.arL["Rating"])+'★':"")+'</b><span>Google reviews</span></div></div>'
     + '<h2>Google Business — month by month</h2>'+gmbTable
     + '<h2>SEO progress</h2><p>Sitemap: 173 pages. Verified indexed: 41+ (Search Console display of 31 is stale since 23 Oct). IndexNow pushes new articles automatically. The http → https split was fixed on 3 Nov 2026 (HTTPS enforcement on; all http pages 301-redirect to https).</p>'
-    + '<h2>Google visibility</h2><p>Services audit (252 services, 1–2 Nov 2026): Top 190 · Middle 39 · Down 23. Google Maps: #1 for 96 services, top 3 for 117, outside the top 10 for 81. ChatGPT names AR in 217 services (1st in 157); Gemini in 183 (1st in 176) with a cleft/facial-fracture blind spot; Claude named AR in 33 of 36 checked.</p>'
+    + '<h2>Google visibility</h2><p>Services audit re-run (242 searches, 29 Nov 2026): Top 147 · Middle 68 · Down 27 — stricter rule, top 3 on both platforms. Google Maps (1–2 Nov): #1 for 96 services, top 3 for 117, outside the top 10 for 81. ChatGPT names AR in 182 services (1st in 95); Gemini in 218 (1st in 172); Claude named AR in 33 of 36 checked (1 Nov).</p>'
     + '<h2>Website performance</h2><p>'+(x.gaHas? fmt(x.clicks)+' clicks from '+fmt(x.imps)+' impressions across the three Search Console properties; '+fmt(n0(x.gaL["Total sessions"]))+' Analytics sessions (Google '+num(x.gaL["Google"])+', direct '+num(x.gaL["Direct"])+', ChatGPT '+num(x.gaL["ChatGPT"])+').' : 'Website analytics and Search Console figures are recorded from October 2026.')+'</p>'
     + '<h2>Lead generation</h2><p>'+fmt(n0(x.arL["Calls"]))+' phone calls, '+fmt(n0(x.arL["Directions"]))+' direction requests and '+fmt(n0(x.arL["Website clicks"]))+' website clicks from the Google profile in '+month+'. These are Google-reported actions; clinic CRM leads are not yet connected.</p>'
     + '<h2>Competitor insights</h2><p>Dr GN Bandari leads “hand surgeon” (AR 12th, 28 Oct pack check). Medicover leads most cost searches. Drushya holds the hair-transplant listing box. VCare, Anoos and Aviva lead the skin &amp; laser cluster — AR’s weakest area.</p>'
